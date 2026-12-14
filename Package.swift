@@ -42,8 +42,11 @@ let package = Package(
             name: "SwiftTerm",
             path: "Sources/SwiftTerm",
             exclude: platformExcludes + ["Mac/README.md"],
+            // Copied, not compiled: a build then needs no Metal Toolchain. The Metal renderer (opt-in with
+            // `setUseMetal(true)`) compiles this source at runtime when no metallib is bundled
+            // (`MetalTerminalRenderer.makeLibrary`).
             resources: [
-                .process("Apple/Metal/Shaders.metal")
+                .copy("Apple/Metal/Shaders.metal")
             ]
         ),
         .testTarget(

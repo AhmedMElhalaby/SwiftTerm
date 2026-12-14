@@ -126,7 +126,7 @@ private func makeReflowSmallerBuffer() -> Buffer {
 }
 
 final class ReflowPortedTests {
-    @Test func testReflowDiscardWrappedLinesOutOfScrollback() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowDiscardWrappedLinesOutOfScrollback() {
         let buffer = makeBuffer(cols: 10, rows: 5, scrollback: 1)
         let lastLine = buffer.lines[3]
         setAsciiSequence(lastLine, start: asciiA, count: 10)
@@ -168,7 +168,7 @@ final class ReflowPortedTests {
         #expect(lineText(buffer, lineIndex: 4, trimRight: false) == String(repeating: " ", count: 10))
     }
 
-    @Test func testReflowLargerRemovesCorrectRows() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowLargerRemovesCorrectRows() {
         let buffer = makeBuffer(cols: 10, rows: 10, scrollback: 10)
         buffer.y = 2
         setAsciiSequence(buffer.lines[0], start: asciiA, count: 10)
@@ -208,7 +208,7 @@ final class ReflowPortedTests {
         }
     }
 
-    @Test func testReflowLargerViewportNotFilledMovesCursorUp() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowLargerViewportNotFilledMovesCursorUp() {
         let buffer = makeReflowLargerBuffer()
         buffer.y = 6
 
@@ -227,7 +227,7 @@ final class ReflowPortedTests {
         assertWrappedLines(buffer, expected: [])
     }
 
-    @Test func testReflowLargerViewportFilledMovesCursorUp() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowLargerViewportFilledMovesCursorUp() {
         let buffer = makeReflowLargerBuffer()
         buffer.y = 9
 
@@ -246,7 +246,7 @@ final class ReflowPortedTests {
         assertWrappedLines(buffer, expected: [])
     }
 
-    @Test func testReflowLargerAdjustsViewportWhenYdispMatchesYbase() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowLargerAdjustsViewportWhenYdispMatchesYbase() {
         let buffer = makeReflowLargerBuffer()
         buffer.y = 9
         prependBlankLines(buffer, count: 10)
@@ -271,7 +271,7 @@ final class ReflowPortedTests {
         assertWrappedLines(buffer, expected: [])
     }
 
-    @Test func testReflowLargerKeepsYdispWhenYdispDiffersFromYbase() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowLargerKeepsYdispWhenYdispDiffersFromYbase() {
         let buffer = makeReflowLargerBuffer()
         buffer.y = 9
         prependBlankLines(buffer, count: 10)
@@ -296,7 +296,7 @@ final class ReflowPortedTests {
         assertWrappedLines(buffer, expected: [])
     }
 
-    @Test func testReflowSmallerViewportNotFilledMovesCursorDown() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowSmallerViewportNotFilledMovesCursorDown() {
         let buffer = makeReflowSmallerBuffer()
         buffer.y = 3
 
@@ -318,7 +318,7 @@ final class ReflowPortedTests {
         assertWrappedLines(buffer, expected: [1, 3, 5])
     }
 
-    @Test func testReflowSmallerViewportFilledTrimsTop() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowSmallerViewportFilledTrimsTop() {
         let buffer = makeReflowSmallerBuffer()
         buffer.y = 9
 
@@ -340,7 +340,7 @@ final class ReflowPortedTests {
         assertWrappedLines(buffer, expected: [1, 3, 5])
     }
 
-    @Test func testReflowSmallerAdjustsViewportWhenYdispMatchesYbase() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowSmallerAdjustsViewportWhenYdispMatchesYbase() {
         let buffer = makeReflowSmallerBuffer()
         buffer.y = 9
         prependBlankLines(buffer, count: 10)
@@ -367,7 +367,7 @@ final class ReflowPortedTests {
         assertWrappedLines(buffer, expected: [11, 13, 15])
     }
 
-    @Test func testReflowSmallerKeepsYdispWhenYdispDiffersFromYbase() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowSmallerKeepsYdispWhenYdispDiffersFromYbase() {
         let buffer = makeReflowSmallerBuffer()
         buffer.y = 9
         prependBlankLines(buffer, count: 10)
@@ -394,7 +394,7 @@ final class ReflowPortedTests {
         assertWrappedLines(buffer, expected: [11, 13, 15])
     }
 
-    @Test func testReflowSmallerTrimsWhenBufferIsFull() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowSmallerTrimsWhenBufferIsFull() {
         let buffer = makeReflowSmallerBuffer()
         buffer.changeHistorySize(10)
         prependBlankLines(buffer, count: 10)
@@ -442,7 +442,7 @@ final class ReflowPortedTests {
         }
     }
 
-    @Test func testReflowWrapAndUnwrapLines() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowWrapAndUnwrapLines() {
         let buffer = makeBuffer(cols: 5, rows: 10, scrollback: 10)
         let firstLine = buffer.lines[0]
         setAsciiSequence(firstLine, start: asciiA, count: 5)
@@ -471,7 +471,7 @@ final class ReflowPortedTests {
         }
     }
 
-    @Test func testReflowTransfersCombinedCharData() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowTransfersCombinedCharData() {
         let buffer = makeBuffer(cols: 4, rows: 3, scrollback: 10)
         buffer.y = 2
         let line = buffer.lines[0]
@@ -488,7 +488,7 @@ final class ReflowPortedTests {
         #expect(lineText(buffer, lineIndex: 1, trimRight: false) == "c" + grinString)
     }
 
-    @Test func testReflowWrappedLinesEndingInZeroSpaceLarger() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowWrappedLinesEndingInZeroSpaceLarger() {
         let buffer = makeBuffer(cols: 4, rows: 10, scrollback: 10)
         buffer.y = 2
         setChar(buffer.lines[0], index: 0, scalar: asciiScalar(asciiA))
@@ -512,7 +512,7 @@ final class ReflowPortedTests {
         #expect(lineText(buffer, lineIndex: 1, trimRight: false) == "      ")
     }
 
-    @Test func testReflowWrappedLinesEndingInZeroSpaceSmaller() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowWrappedLinesEndingInZeroSpaceSmaller() {
         let buffer = makeBuffer(cols: 4, rows: 10, scrollback: 10)
         buffer.y = 2
         setChar(buffer.lines[0], index: 0, scalar: asciiScalar(asciiA))
@@ -539,7 +539,7 @@ final class ReflowPortedTests {
         #expect(lineText(buffer, lineIndex: 2, trimRight: false) == "cd")
     }
 
-    @Test func testReflowWideCharactersLarger() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowWideCharactersLarger() {
         let buffer = makeBuffer(cols: 12, rows: 10, scrollback: 10)
         buffer.y = 2
 
@@ -566,7 +566,7 @@ final class ReflowPortedTests {
         #expect(lineText(buffer, lineIndex: 1, trimRight: true) == yuString + hanString + yuString + hanString + yuString)
     }
 
-    @Test func testReflowWideCharactersSmaller() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testReflowWideCharactersSmaller() {
         let buffer = makeBuffer(cols: 12, rows: 10, scrollback: 10)
         buffer.y = 2
 

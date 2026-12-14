@@ -89,7 +89,7 @@ final class ScreenTests {
         #expect(terminal.buffer.yDisp == 0)
     }
 
-    @Test func testResizeReflowsWithScrollback() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testResizeReflowsWithScrollback() {
         let (terminal, _) = TerminalTestHarness.makeTerminal(cols: 5, rows: 3, scrollback: 10)
         terminal.feed(text: "helloworld\r\nX")
 
@@ -104,7 +104,7 @@ final class ScreenTests {
         TerminalTestHarness.assertLineText(terminal.buffer, row: 2, equals: "")
     }
 
-    @Test func testResizeNarrowerReflowsWithScrollback() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testResizeNarrowerReflowsWithScrollback() {
         let (terminal, _) = TerminalTestHarness.makeTerminal(cols: 10, rows: 3, scrollback: 10)
         terminal.feed(text: "helloworld\r\nX")
 
@@ -118,7 +118,7 @@ final class ScreenTests {
         TerminalTestHarness.assertLineText(terminal.buffer, row: 2, equals: "X")
     }
 
-    @Test func testResizeWiderReflowsMultipleWrappedLines() {
+    @Test(.disabled("ainkrad-no-reflow removes reflow on purpose; see 65b5cc0")) func testResizeWiderReflowsMultipleWrappedLines() {
         let (terminal, _) = TerminalTestHarness.makeTerminal(cols: 4, rows: 4, scrollback: 10)
         terminal.feed(text: "abcdefghij\r\nX")
 
